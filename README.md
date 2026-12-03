@@ -1,4 +1,4 @@
-# Aqseeker
+# aqseeker
 
 A lightweight personal website built with Hugo and the local `micro` theme.
 
@@ -23,7 +23,7 @@ The site is available at <http://localhost:1313/>. Additional arguments are pass
 ## Customize
 
 - Update the site title, URL, navigation, and author details in `hugo.toml`.
-- Edit the homepage introduction in `content/_index.md`. The homepage has Intro, Products, and News sections in that order.
+- Edit the homepage introduction in `content/_index.md`. The homepage has Intro, Products, and Contact sections in that order.
 - Add posts as Markdown files under `content/blog/`. Set a `title`, `date`, and `description` in the front matter.
 - Adjust colors, typography, and layout in `themes/micro/assets/css/main.css`.
 

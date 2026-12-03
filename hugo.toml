@@ -1,6 +1,6 @@
 baseURL = "https://example.org/"
 locale = "zh-TW"
-title = "Aqseeker"
+title = "aqseeker"
 theme = "micro"
 enableRobotsTXT = true
 disableKinds = ["RSS"]
@@ -9,9 +9,12 @@ disableKinds = ["RSS"]
   home = ["HTML"]
 
 [params]
-  author = "Aqseeker"
+  author = "aqseeker"
   description = "軟體、系統與網路相關筆記。"
   recentPosts = 5
+  support_email = "support@aqseeker.com"
+  support_line = "@aqseeker"
+  google_analytics_id = ""
 
 [markup]
   [markup.goldmark]

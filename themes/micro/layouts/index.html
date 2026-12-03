@@ -12,21 +12,11 @@
     <p class="muted">解決方案即將在此推出。</p>
   </section>
 
-  {{ $posts := where (where site.RegularPages "Section" "blog") "Draft" false }}
-  {{ $posts = sort $posts "Date" "desc" }}
-  <section class="home-section post-section" id="news" aria-labelledby="news-heading">
+  <section class="home-section" id="contact" aria-labelledby="contact-heading">
     <div class="section-heading">
-      <h2 id="news-heading">最新消息</h2>
-      {{ with site.GetPage "blog" }}<a class="quiet-link" href="{{ .RelPermalink }}">所有文章 <span aria-hidden="true">→</span></a>{{ end }}
+      <h2 id="contact-heading">聯絡我們</h2>
     </div>
-    {{ if $posts }}
-      <ul class="post-list">
-        {{ range first (default 5 site.Params.recentPosts) $posts }}
-          {{ partial "post-card.html" . }}
-        {{ end }}
-      </ul>
-    {{ else }}
-      <p class="muted">最新文章將在此顯示。</p>
-    {{ end }}
+    <p>Email：<a href="mailto:{{ site.Params.support_email }}">{{ site.Params.support_email }}</a></p>
+    <p>LINE：<a href="https://line.me/R/ti/p/{{ urlquery site.Params.support_line }}">{{ site.Params.support_line }}</a></p>
   </section>
 {{ end }}

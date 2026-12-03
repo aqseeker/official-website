@@ -14,6 +14,15 @@
 <title>{{ $title }}</title>
 <link rel="canonical" href="{{ .Permalink }}">
 <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+{{ with site.Params.google_analytics_id }}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ . }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "{{ . }}");
+</script>
+{{ end }}
 <script>
   (() => {
     try {
