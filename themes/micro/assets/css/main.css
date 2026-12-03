@@ -161,7 +161,9 @@ h1 {
 }
 
 .home-content h1 {
-  max-width: 13ch;
+  max-width: none;
+  font-size: clamp(1.75rem, 8vw, 4rem);
+  white-space: nowrap;
 }
 
 .home-content p {
@@ -438,6 +440,18 @@ h1 {
 
   .theme-toggle {
     font-size: 0.8rem;
+  }
+
+  .footer-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 0.75rem;
+  }
+
+  .footer-description {
+    align-self: flex-end;
+    text-align: right;
   }
 
   .post-card {
