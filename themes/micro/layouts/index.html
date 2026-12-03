@@ -1,13 +1,22 @@
 {{ define "main" }}
-  <div class="home-content">
-    {{ .Content }}
-  </div>
+  <section class="home-section" id="intro" aria-label="Introduction">
+    <div class="home-content">
+      {{ .Content }}
+    </div>
+  </section>
+
+  <section class="home-section" id="products" aria-labelledby="products-heading">
+    <div class="section-heading">
+      <h2 id="products-heading">Products</h2>
+    </div>
+    <p class="muted">Products will appear here.</p>
+  </section>
 
   {{ $posts := where (where site.RegularPages "Section" "blog") "Draft" false }}
   {{ $posts = sort $posts "Date" "desc" }}
-  <section class="post-section" aria-labelledby="latest-posts">
+  <section class="home-section post-section" id="news" aria-labelledby="news-heading">
     <div class="section-heading">
-      <h2 id="latest-posts">Latest posts</h2>
+      <h2 id="news-heading">News</h2>
       {{ with site.GetPage "blog" }}<a class="quiet-link" href="{{ .RelPermalink }}">All posts <span aria-hidden="true">→</span></a>{{ end }}
     </div>
     {{ if $posts }}

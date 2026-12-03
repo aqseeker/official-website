@@ -23,8 +23,8 @@ The site is available at <http://localhost:1313/>. Additional arguments are pass
 ## Customize
 
 - Update the site title, URL, navigation, and author details in `hugo.toml`.
-- Edit the homepage in `content/_index.md`.
+- Edit the homepage introduction in `content/_index.md`. The homepage has Intro, Products, and News sections in that order.
 - Add posts as Markdown files under `content/blog/`. Set a `title`, `date`, and `description` in the front matter.
 - Adjust colors, typography, and layout in `themes/micro/assets/css/main.css`.
 
-The theme includes responsive layouts, a persisted light/dark theme toggle, article metadata, RSS, and Hugo's built-in sitemap and 404 page. It has no JavaScript framework or external runtime dependencies.
+The theme includes responsive layouts, a persisted light/dark theme toggle, article metadata, and Hugo's built-in sitemap and 404 page. It has no JavaScript framework or external runtime dependencies.

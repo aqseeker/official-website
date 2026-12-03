@@ -3,6 +3,7 @@ locale = "en-US"
 title = "Aqseeker"
 theme = "micro"
 enableRobotsTXT = true
+disableKinds = ["RSS"]
 
 [outputs]
   home = ["HTML"]
@@ -11,20 +12,6 @@ enableRobotsTXT = true
   author = "Aqseeker"
   description = "Notes on software, systems, and the web."
   recentPosts = 5
-
-[menus]
-  [[menus.main]]
-    name = "Home"
-    url = "/"
-    weight = 1
-  [[menus.main]]
-    name = "Blog"
-    url = "/blog/"
-    weight = 2
-  [[menus.main]]
-    name = "About"
-    url = "/about/"
-    weight = 3
 
 [markup]
   [markup.goldmark]

@@ -99,22 +99,12 @@ button {
   text-decoration: none;
 }
 
-.nav-list {
-  display: flex;
-  gap: clamp(0.9rem, 3vw, 1.75rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.nav-list a,
 .theme-toggle {
   color: var(--muted);
   font-size: 0.875rem;
   text-decoration: none;
 }
 
-.nav-list a:hover,
 .theme-toggle:hover {
   color: var(--ink);
 }
@@ -138,9 +128,12 @@ main.shell {
   padding-block: clamp(4rem, 10vw, 7rem);
 }
 
+.home-section + .home-section {
+  margin-top: clamp(3.5rem, 9vw, 6rem);
+}
+
 .home-content {
   max-width: 42rem;
-  margin-bottom: clamp(3.5rem, 9vw, 6rem);
 }
 
 h1,
@@ -396,17 +389,8 @@ h1 {
     padding-block: 0.75rem;
   }
 
-  .nav-list {
-    gap: 0.9rem;
-  }
-
-  .nav-list a,
   .theme-toggle {
     font-size: 0.8rem;
-  }
-
-  .theme-toggle {
-    margin-left: auto;
   }
 
   .post-card {
