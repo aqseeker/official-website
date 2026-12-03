@@ -9,7 +9,17 @@
     <div class="section-heading">
       <h2 id="products-heading">解決方案</h2>
     </div>
-    <p class="muted">解決方案即將在此推出。</p>
+    <ul class="solution-list">
+      <li>
+        <a class="solution-card" href="https://tsubun.com" target="_blank" rel="noopener noreferrer">
+          <div>
+            <h3>初本財會系統</h3>
+            <p>AI-Native 雲端財務會計系統</p>
+          </div>
+          <span class="solution-card-arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
+    </ul>
   </section>
 
   <section class="home-section" id="contact" aria-labelledby="contact-heading">
@@ -18,5 +28,6 @@
     </div>
     <p>Email：<a href="mailto:{{ site.Params.support_email }}">{{ site.Params.support_email }}</a></p>
     <p>LINE：<a href="https://line.me/R/ti/p/{{ urlquery site.Params.support_line }}">{{ site.Params.support_line }}</a></p>
+    <p>服務時間：工作日 09:00 - 18:00 (UTC+8)（週末及國定假日暫停服務）</p>
   </section>
 {{ end }}
