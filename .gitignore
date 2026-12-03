@@ -148,6 +148,11 @@ vite.config.ts.timestamp-*
 # Astro generated types
 .astro/
 
+# Hugo generated output
+/public/
+/resources/
+/.hugo_build.lock
+
 # Turbo Repo (https://turborepo.dev/)
 .turbo
 

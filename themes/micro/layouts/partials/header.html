@@ -1,0 +1,16 @@
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="site-title" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        {{ range site.Menus.main }}
+          <li><a href="{{ .URL | relURL }}">{{ .Name }}</a></li>
+        {{ end }}
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+      <span aria-hidden="true">◐</span>
+      <span class="theme-toggle-label">Dark</span>
+    </button>
+  </div>
+</header>

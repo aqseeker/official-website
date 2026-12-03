@@ -1,0 +1,17 @@
+{{ define "main" }}
+  <header class="page-heading">
+    <p class="eyebrow">{{ if eq .Section "blog" }}Writing{{ else }}Archive{{ end }}</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="page-description">{{ . }}</p>{{ end }}
+  </header>
+  {{ $pages := where .RegularPages "Draft" false }}
+  {{ if $pages }}
+    <ul class="post-list">
+      {{ range sort $pages "Date" "desc" }}
+        {{ partial "post-card.html" . }}
+      {{ end }}
+    </ul>
+  {{ else }}
+    <p class="muted">Nothing published here yet.</p>
+  {{ end }}
+{{ end }}
