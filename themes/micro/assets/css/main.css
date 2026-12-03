@@ -93,10 +93,14 @@ button {
   gap: 1.5rem;
 }
 
-.site-title {
-  font-weight: 650;
-  letter-spacing: -0.035em;
-  text-decoration: none;
+.site-logo {
+  display: block;
+  width: 9rem;
+  height: auto;
+}
+
+:root[data-theme="dark"] .site-logo {
+  filter: invert(1);
 }
 
 .theme-toggle {
