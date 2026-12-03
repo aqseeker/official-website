@@ -1,6 +1,6 @@
 {{ define "main" }}
   <header class="page-heading">
-    <p class="eyebrow">{{ if eq .Section "blog" }}Writing{{ else }}Archive{{ end }}</p>
+    <p class="eyebrow">{{ if eq .Section "blog" }}文章{{ else }}彙整{{ end }}</p>
     <h1>{{ .Title }}</h1>
     {{ with .Description }}<p class="page-description">{{ . }}</p>{{ end }}
   </header>
@@ -12,6 +12,6 @@
       {{ end }}
     </ul>
   {{ else }}
-    <p class="muted">Nothing published here yet.</p>
+    <p class="muted">目前尚無已發布的內容。</p>
   {{ end }}
 {{ end }}

@@ -7,8 +7,8 @@ if (toggle) {
   const updateToggle = () => {
     const isDark = root.dataset.theme === "dark";
     toggle.setAttribute("aria-pressed", String(isDark));
-    toggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} theme`);
-    label.textContent = isDark ? "Light" : "Dark";
+    toggle.setAttribute("aria-label", `切換為${isDark ? "淺色" : "深色"}主題`);
+    label.textContent = isDark ? "淺色" : "深色";
   };
 
   updateToggle();

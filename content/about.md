@@ -1,8 +1,8 @@
 ---
-title: "About"
-description: "A little about this site and its author."
+title: "關於"
+description: "關於這個網站與作者的一些介紹。"
 ---
 
-I’m Aqseeker. This site is a home for my writing and notes on software, systems, and the web.
+我是 Aqseeker。這裡是我分享文章，以及記錄軟體、系統與網路相關筆記的地方。
 
-You can update this page with more about yourself and links to the places where you share your work.
+你可以在此頁補充更多個人介紹，並加入分享作品的平台連結。

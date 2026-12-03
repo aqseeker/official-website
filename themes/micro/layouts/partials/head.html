@@ -2,6 +2,9 @@
 {{- if not .IsHome -}}
   {{- $title = printf "%s | %s" .Title site.Title -}}
 {{- end -}}
+{{- if eq .Kind "404" -}}
+  {{- $title = printf "找不到頁面 | %s" site.Title -}}
+{{- end -}}
 {{- $description := .Description | default site.Params.description | default site.Title -}}
 {{- $style := resources.Get "css/main.css" | minify | fingerprint -}}
 <meta charset="utf-8">

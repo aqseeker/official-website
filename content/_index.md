@@ -2,8 +2,8 @@
 title: "Aqseeker"
 ---
 
-# A little space on the internet.
+# 網路上的一個小天地。
 
-I’m Aqseeker. This is where I collect notes on software, systems, and the things I’m learning along the way.
+我是 Aqseeker。這裡記錄我對軟體、系統的筆記，以及一路學習的點滴。
 
-The site is intentionally small: a home for thoughtful writing, built to load quickly and stay out of the way.
+我刻意讓這個網站保持簡潔，作為用心書寫的空間，載入快速，也不喧賓奪主。

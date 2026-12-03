@@ -1,5 +1,5 @@
 baseURL = "https://example.org/"
-locale = "en-US"
+locale = "zh-TW"
 title = "Aqseeker"
 theme = "micro"
 enableRobotsTXT = true
@@ -10,7 +10,7 @@ disableKinds = ["RSS"]
 
 [params]
   author = "Aqseeker"
-  description = "Notes on software, systems, and the web."
+  description = "軟體、系統與網路相關筆記。"
   recentPosts = 5
 
 [markup]
