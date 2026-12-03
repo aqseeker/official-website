@@ -20,6 +20,10 @@ Alternatively, with Docker running, start the development server without install
 
 The site is available at <http://localhost:1313/>. Additional arguments are passed to `hugo server`.
 
+## Deploy
+
+In the repository's Pages settings, select **GitHub Actions** as the source. Push a tag beginning with `v` (for example, `v202612032112`) to build and deploy the site. Hugo uses the URL configured for GitHub Pages.
+
 ## Customize
 
 - Update the site title, URL, navigation, and author details in `hugo.toml`.
