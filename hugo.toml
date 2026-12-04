@@ -14,7 +14,7 @@ disableKinds = ["RSS"]
   recentPosts = 5
   support_email = "support@aqseeker.com"
   support_line = "@aqseeker"
-  google_analytics_id = ""
+  google_analytics_id = "G-50EB04NF30"
 
 [markup]
   [markup.goldmark]
