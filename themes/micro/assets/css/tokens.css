@@ -1,35 +1,35 @@
 /* Design tokens from the aqseeker design system. Change them there first. */
 :root,[data-theme="light"] {
-  --paper: #f3f1ec;
-  --paper-raised: #faf9f6;
-  --paper-sunken: #e8e5dd;
+  --paper: #faf9f6;
+  --paper-raised: #ffffff;
+  --paper-sunken: #efede7;
   --ink: #17171a;
-  --ink-muted: #5e5b54;
-  --ink-faint: #86837c;
+  --ink-muted: #625f58;
+  --ink-faint: #6d6a63;
   --on-ink: var(--paper);
   --rule: #17171a4d;
-  --rule-strong: #7d7a72;
+  --rule-strong: #827f77;
   --limit: #ff4a1c;
   --on-limit: #121214;
   --limit-text: #b0300a;
-  --limit-tint: #ffdfd4;
+  --limit-tint: #ffe5dc;
   --ok: #0b5a70;
-  --ok-tint: #d8e9ee;
+  --ok-tint: #e0eff3;
   --warn: #6f4a00;
-  --warn-tint: #f3e6c4;
+  --warn-tint: #f8eccd;
   --danger: #a01038;
-  --danger-tint: #f6dbe1;
+  --danger-tint: #fae2e7;
 }
 
 [data-theme="dark"] {
   --paper: #121214;
   --paper-raised: #1c1c1f;
   --paper-sunken: #0a0a0b;
-  --ink: #f3f1ec;
+  --ink: #faf9f6;
   --ink-muted: #aaa79e;
   --ink-faint: #8f8c84;
   --on-ink: var(--paper);
-  --rule: #f3f1ec38;
+  --rule: #faf9f638;
   --rule-strong: #85827a;
   --limit: #ff4a1c;
   --on-limit: #121214;
