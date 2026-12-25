@@ -132,18 +132,18 @@ h2 {
 
 /*
  * HalvingField, from the v14 card: 1/8 at 25%, 1/16 at 50%, 1/32 at 75%, 1/32 solid.
- * --u is one dot. The band is always 32 dots deep. Dots are whole pixels so
- * that they stay sharp.
+ * --u is one dot. The band is always 32 dots deep. Along its length it must
+ * hold an odd number of dots, so that a dot, not a gap, meets both edges.
  */
 .aq-field {
-  --u: 4px;
+  --dot-width: var(--u);
   display: grid;
   grid-template-columns: 4fr 2fr 1fr 1fr;
   width: calc(var(--u) * 32);
 }
 
 .aq-field > i {
-  background: var(--limit) 0 0 / calc(var(--u) * 2) calc(var(--u) * 2);
+  background: var(--limit) 0 0 / calc(var(--dot-width) * 2) calc(var(--u) * 2);
 }
 
 .aq-field > i:nth-child(1) {
@@ -163,9 +163,11 @@ h2 {
 
 /* HalvingGrid: 1/2, 1/4, then the field in the last 1/4 */
 .aq-halve {
+  --u: max(4px, round(down, 100cqw / 128, 1px));
+  --height: clamp(480px, 100svh - var(--header-height), 52cqw);
   display: grid;
   grid-template-columns: 50% 1fr auto;
-  min-height: clamp(480px, 100svh - var(--header-height), 52cqw);
+  min-height: calc(round(down, var(--height), var(--u) * 2) + var(--u) + var(--line));
   border-bottom: var(--line) solid var(--rule);
 }
 
@@ -182,10 +184,6 @@ h2 {
   justify-content: flex-end;
   gap: var(--space-16);
   border-left: var(--line) solid var(--rule);
-}
-
-.aq-halve > .aq-field {
-  --u: max(4px, round(down, 100cqw / 128, 1px));
 }
 
 /* Header */
@@ -352,9 +350,12 @@ h2 {
 }
 
 /* Single pages and 404 */
-.not-found {
-  flex: 1;
-  border-bottom: 0;
+main:has(> .not-found) {
+  flex: none;
+}
+
+main:has(> .not-found) + .site-footer {
+  border-top: 0;
 }
 
 .article {
@@ -410,6 +411,8 @@ h2 {
 /* Narrow screens stack like the portrait card, with the field at the bottom */
 @media (max-width: 960px) {
   .aq-halve {
+    --dots: 117;
+    --u: round(100cqw / var(--dots), 1px);
     grid-template-columns: none;
     grid-template-rows: 1fr auto auto;
   }
@@ -420,7 +423,8 @@ h2 {
   }
 
   .aq-halve > .aq-field {
-    --u: clamp(4px, round(100cqw / 78, 1px), 8px);
+    /* 1px over, so that rounding cannot leave a gap at the right edge */
+    --dot-width: calc((100cqw + 1px) / var(--dots));
     grid-template-rows: 4fr 2fr 1fr 1fr;
     grid-template-columns: none;
     width: 100%;
@@ -428,7 +432,9 @@ h2 {
   }
 
   .aq-field > i:nth-child(3) {
-    background-image: conic-gradient(var(--limit) 50%, #0000 0 75%, var(--limit) 0);
+    background-image:
+      linear-gradient(var(--limit) 50%, #0000 0),
+      linear-gradient(90deg, #0000 50%, var(--limit) 0);
   }
 
   .aq-fraction {
@@ -479,5 +485,11 @@ h2 {
     display: flex;
     gap: var(--space-24);
     margin-bottom: var(--space-16);
+  }
+}
+
+@media (max-width: 600px) {
+  .aq-halve {
+    --dots: 77;
   }
 }
