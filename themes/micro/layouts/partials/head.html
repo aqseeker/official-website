@@ -6,13 +6,16 @@
   {{- $title = printf "找不到頁面 | %s" site.Title -}}
 {{- end -}}
 {{- $description := .Description | default site.Params.description | default site.Title -}}
-{{- $style := resources.Get "css/main.css" | minify | fingerprint -}}
+{{- $style := slice (resources.Get "css/tokens.css") (resources.Get "css/main.css") | resources.Concat "css/site.css" | minify | fingerprint -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{{ $description }}">
-<meta name="theme-color" content="#faf9f6">
+<meta name="theme-color" content="#f3f1ec">
 <title>{{ $title }}</title>
 <link rel="canonical" href="{{ .Permalink }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
 {{ with site.Params.google_analytics_id }}
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ . }}"></script>

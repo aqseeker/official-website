@@ -1,17 +1,18 @@
 baseURL = "https://example.org/"
-locale = "zh-TW"
+locale = "zh-Hant-TW"
 title = "aqseeker"
 theme = "micro"
 enableRobotsTXT = true
-disableKinds = ["RSS"]
+disableKinds = ["RSS", "taxonomy", "term"]
 
 [outputs]
   home = ["HTML"]
 
 [params]
   author = "aqseeker"
-  description = "軟體、系統與網路相關筆記。"
-  recentPosts = 5
+  description = "整合 AI、流程與人的專業，讓每一份人力產生更大的成果。"
+  company_name = "有域有限公司"
+  tax_id = "61948349"
   support_email = "support@aqseeker.com"
   support_line = "@aqseeker"
   google_analytics_id = "G-50EB04NF30"

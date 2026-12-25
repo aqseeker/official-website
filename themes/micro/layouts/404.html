@@ -1,8 +1,12 @@
 {{ define "main" }}
-  <section class="not-found">
-    <p class="eyebrow">404 · 找不到頁面</p>
-    <h1>這個頁面不知去向了。</h1>
-    <p>網址可能已失效，或頁面已移至其他位置。</p>
-    <a class="text-link" href="{{ "/" | relURL }}">返回首頁 <span aria-hidden="true">→</span></a>
+  <section class="aq-halve not-found">
+    <div>
+      <h1>找不到這個頁面</h1>
+    </div>
+    <div>
+      <p>網址可能已失效，或頁面已移至其他位置。</p>
+      <a class="aq-btn" href="{{ "/" | relURL }}">返回首頁</a>
+    </div>
+    {{ partial "halving-field.html" . }}
   </section>
 {{ end }}

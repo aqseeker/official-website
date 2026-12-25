@@ -1,7 +1,7 @@
 name = "Micro"
 license = "MIT"
 licenselink = "https://opensource.org/licenses/MIT"
-description = "A minimal, accessible Hugo theme for personal blogs."
+description = "The aqseeker company site theme, built on the aqseeker design system."
 min_version = "0.124.0"
 
 [author]

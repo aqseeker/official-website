@@ -1,6 +1,11 @@
 <footer class="site-footer">
-  <div class="shell footer-inner">
-    <span>© {{ now.Year }} {{ site.Params.author | default site.Title }}</span>
-    <span class="footer-description">企業軟體 × AI 協作 × 工作流程整合</span>
+  <div>
+    <nav aria-label="頁尾選單">{{ partial "nav-links.html" . }}</nav>
+    <p>{{ site.Params.company_name }}</p>
+    <p>統一編號 <span class="tax-id">{{ site.Params.tax_id }}</span></p>
+  </div>
+  <div>
+    <p>企業軟體 × AI 協作 × 工作流程整合</p>
+    <p>© {{ now.Year }} {{ site.Params.author | default site.Title }}</p>
   </div>
 </footer>

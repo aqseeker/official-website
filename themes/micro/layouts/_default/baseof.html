@@ -6,7 +6,7 @@
   <body>
     <a class="skip-link" href="#main-content">跳至主要內容</a>
     {{ partial "header.html" . }}
-    <main class="shell" id="main-content">
+    <main id="main-content">
       {{ block "main" . }}{{ end }}
     </main>
     {{ partial "footer.html" . }}
