@@ -1,33 +1,43 @@
 {{ define "main" }}
-  <section class="home-section" id="intro" aria-label="介紹">
-    <div class="home-content">
-      {{ .Content }}
+  <section class="aq-halve hero" aria-label="介紹">
+    <div>
+      <h1>{{ .Params.headline | markdownify }}</h1>
+      <p class="tagline aq-muted" lang="en">{{ .Params.tagline }}</p>
+      <span class="aq-fraction" aria-hidden="true">1/2</span>
     </div>
+    <div>
+      <p class="lead">{{ .Params.lead }}</p>
+      <div class="aq-muted">{{ .Content }}</div>
+      <a class="aq-btn aq-btn-commit" href="https://tsubun.com" target="_blank" rel="noopener noreferrer">了解初本財會系統</a>
+      <span class="aq-fraction" aria-hidden="true">1/4</span>
+    </div>
+    {{ partial "halving-field.html" . }}
   </section>
 
-  <section class="home-section" id="products" aria-labelledby="products-heading">
-    <div class="section-heading">
+  <div class="home-sections">
+    <section class="home-section" id="products" aria-labelledby="products-heading">
       <h2 id="products-heading">解決方案</h2>
-    </div>
-    <ul class="solution-list">
-      <li>
-        <a class="solution-card" href="https://tsubun.com" target="_blank" rel="noopener noreferrer">
-          <div>
+      <ul class="solution-list">
+        <li>
+          <a class="aq-product" href="https://tsubun.com" target="_blank" rel="noopener noreferrer">
             <h3>初本財會系統</h3>
             <p>AI-Native 雲端財務會計系統</p>
-          </div>
-          <span class="solution-card-arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-    </ul>
-  </section>
+            <span>前往 tsubun.com</span>
+          </a>
+        </li>
+      </ul>
+    </section>
 
-  <section class="home-section" id="contact" aria-labelledby="contact-heading">
-    <div class="section-heading">
+    <section class="home-section" id="contact" aria-labelledby="contact-heading">
       <h2 id="contact-heading">聯絡我們</h2>
-    </div>
-    <p>Email：<a href="mailto:{{ site.Params.support_email }}">{{ site.Params.support_email }}</a></p>
-    <p>LINE：<a href="https://line.me/R/ti/p/{{ urlquery site.Params.support_line }}">{{ site.Params.support_line }}</a></p>
-    <p>服務時間：工作日 09:00 - 18:00 (UTC+8)（週末及國定假日暫停服務）</p>
-  </section>
+      <dl class="aq-contact">
+        <dt>Email</dt>
+        <dd><a class="aq-link" href="mailto:{{ site.Params.support_email }}">{{ site.Params.support_email }}</a></dd>
+        <dt>LINE</dt>
+        <dd><a class="aq-link" href="https://line.me/R/ti/p/{{ urlquery site.Params.support_line }}">{{ site.Params.support_line }}</a></dd>
+        <dt>服務時間</dt>
+        <dd>工作日 09:00 - 18:00（UTC+8）<br><span class="aq-muted">週末及國定假日暫停服務</span></dd>
+      </dl>
+    </section>
+  </div>
 {{ end }}

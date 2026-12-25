@@ -1,0 +1,83 @@
+/* Design tokens from the aqseeker design system. Change them there first. */
+:root,[data-theme="light"] {
+  --paper: #f3f1ec;
+  --paper-raised: #faf9f6;
+  --paper-sunken: #e8e5dd;
+  --ink: #17171a;
+  --ink-muted: #5e5b54;
+  --ink-faint: #86837c;
+  --on-ink: var(--paper);
+  --rule: #17171a4d;
+  --rule-strong: #7d7a72;
+  --limit: #ff4a1c;
+  --on-limit: #121214;
+  --limit-text: #b0300a;
+  --limit-tint: #ffdfd4;
+  --ok: #0b5a70;
+  --ok-tint: #d8e9ee;
+  --warn: #6f4a00;
+  --warn-tint: #f3e6c4;
+  --danger: #a01038;
+  --danger-tint: #f6dbe1;
+}
+
+[data-theme="dark"] {
+  --paper: #121214;
+  --paper-raised: #1c1c1f;
+  --paper-sunken: #0a0a0b;
+  --ink: #f3f1ec;
+  --ink-muted: #aaa79e;
+  --ink-faint: #8f8c84;
+  --on-ink: var(--paper);
+  --rule: #f3f1ec38;
+  --rule-strong: #85827a;
+  --limit: #ff4a1c;
+  --on-limit: #121214;
+  --limit-text: #ff7a55;
+  --limit-tint: #3d1a0f;
+  --ok: #74c8dc;
+  --ok-tint: #0f2f38;
+  --warn: #e6bb55;
+  --warn-tint: #36290c;
+  --danger: #ff9bad;
+  --danger-tint: #421522;
+}
+
+:root {
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-64: 64px;
+  --space-128: 128px;
+  --radius-none: 0px;
+  --radius-round: 999px;
+  --col-1-2: 50%;
+  --col-1-4: 25%;
+  --col-1-8: 12.5%;
+  --col-1-16: 6.25%;
+  --control: 40px;
+  --control-dense: 32px;
+  --tile: 6px;
+  --tile-pitch: 8px;
+  --line: 1px;
+  --font-sans: "Geist", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-mono: "Geist Mono", "Noto Sans TC", ui-monospace, monospace;
+}
+
+@font-face {
+  font-family: "Geist";
+  src: url("../fonts/Geist-Variable.woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../fonts/GeistMono-Variable.woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}

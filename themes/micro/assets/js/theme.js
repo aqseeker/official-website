@@ -2,13 +2,13 @@ const toggle = document.querySelector(".theme-toggle");
 
 if (toggle) {
   const root = document.documentElement;
-  const label = toggle.querySelector(".theme-toggle-label");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
 
   const updateToggle = () => {
-    const isDark = root.dataset.theme === "dark";
-    toggle.setAttribute("aria-pressed", String(isDark));
-    toggle.setAttribute("aria-label", `切換為${isDark ? "淺色" : "深色"}主題`);
-    label.textContent = isDark ? "淺色" : "深色";
+    const next = root.dataset.theme === "dark" ? "淺色" : "深色";
+    toggle.textContent = next;
+    toggle.setAttribute("aria-label", `切換為${next}主題`);
+    themeColor.content = getComputedStyle(root).getPropertyValue("--paper").trim();
   };
 
   updateToggle();

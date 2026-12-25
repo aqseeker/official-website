@@ -1,6 +1,6 @@
 # aqseeker
 
-A lightweight personal website built with Hugo and the local `micro` theme.
+The aqseeker company website, built with Hugo and the local `micro` theme.
 
 ## Getting started
 
@@ -26,9 +26,10 @@ In the repository's Pages settings, select **GitHub Actions** as the source. Pus
 
 ## Customize
 
-- Update the site title, URL, navigation, and author details in `hugo.toml`.
-- Edit the homepage introduction in `content/_index.md`. The homepage has Intro, Products, and Contact sections in that order.
-- Add posts as Markdown files under `content/blog/`. Set a `title`, `date`, and `description` in the front matter.
-- Adjust colors, typography, and layout in `themes/micro/assets/css/main.css`.
+- Update the site title, contact details, company name, and tax ID in `hugo.toml`.
+- Edit the homepage introduction in `content/_index.md`. Bold text in `headline` gets the vermilion domain mark; use it once.
+- Add standalone pages as Markdown files under `content/`.
+- Edit the Products and Contact sections in `themes/micro/layouts/index.html`.
+- Colors, spacing, and font families are design system tokens in `themes/micro/assets/css/tokens.css`. Components and layout are in `main.css` beside it.
 
-The theme includes responsive layouts, a persisted light/dark theme toggle, article metadata, and Hugo's built-in sitemap and 404 page. It has no JavaScript framework or external runtime dependencies.
+The theme includes responsive layouts, a persisted light/dark theme toggle, and Hugo's built-in sitemap and 404 page. It has no JavaScript framework. Geist is served from `themes/micro/static/fonts/`; Noto Sans TC loads from Google Fonts.
