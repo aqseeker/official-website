@@ -1,4 +1,10 @@
-/* Colours, spacing and fonts come from tokens.css. aq-* classes are design system components. */
+/*
+ * Colours, spacing and fonts come from tokens.css. aq-* classes are design system components.
+ *
+ * Every block is a whole number of 8px units tall, borders included, so stacked blocks stay on
+ * one grid. Line heights are multiples of 8px, and the side that carries a line has 1px less
+ * padding.
+ */
 *,
 *::before,
 *::after {
@@ -8,7 +14,6 @@
 :root {
   color-scheme: light;
   --gutter: var(--space-32);
-  --header-height: 72px;
 }
 
 :root[data-theme="dark"] {
@@ -30,7 +35,7 @@ body {
   container-type: inline-size;
   background: var(--paper);
   color: var(--ink);
-  font: 400 16px/28px var(--font-sans);
+  font: 400 16px/24px var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -52,7 +57,7 @@ p {
 }
 
 h2 {
-  font: 500 20px/30px var(--font-sans);
+  font: 500 20px/32px var(--font-sans);
 }
 
 :where(a, button):focus-visible {
@@ -110,7 +115,7 @@ h2 {
   border: var(--line) solid var(--rule-strong);
   background: var(--paper-raised);
   color: var(--ink);
-  font: 500 14px/22px var(--font-sans);
+  font: 500 14px/24px var(--font-sans);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -119,31 +124,39 @@ h2 {
   border-color: var(--ink);
 }
 
+.aq-btn:active {
+  background: var(--paper-sunken);
+}
+
 .aq-btn-commit {
   border-color: var(--limit);
   background: var(--limit);
   color: var(--on-limit);
 }
 
-.aq-btn-commit:hover {
+.aq-btn-commit:hover,
+.aq-btn-commit:active {
+  background: var(--limit);
   border-color: var(--ink);
   box-shadow: inset 0 0 0 1px var(--ink);
 }
 
 /*
  * HalvingField, from the v14 card: 1/8 at 25%, 1/16 at 50%, 1/32 at 75%, 1/32 solid.
- * --u is one dot. The band is always 32 dots deep. Along its length it must
- * hold an odd number of dots, so that a dot, not a gap, meets both edges.
+ * --u is one dot, in whole pixels. The band is always 32 dots deep. Each strip runs one dot
+ * past the band and repeats a whole number of times, so a full dot meets both edges. The extra
+ * 1px keeps rounding from leaving a gap at the far edge.
  */
 .aq-field {
-  --dot-width: var(--u);
   display: grid;
   grid-template-columns: 4fr 2fr 1fr 1fr;
   width: calc(var(--u) * 32);
+  overflow: hidden;
 }
 
 .aq-field > i {
-  background: var(--limit) 0 0 / calc(var(--dot-width) * 2) calc(var(--u) * 2);
+  margin-bottom: calc(var(--u) * -1 - 1px);
+  background: var(--limit) 0 0 / calc(var(--u) * 2) calc(var(--u) * 2) repeat round;
 }
 
 .aq-field > i:nth-child(1) {
@@ -164,11 +177,10 @@ h2 {
 /* HalvingGrid: 1/2, 1/4, then the field in the last 1/4 */
 .aq-halve {
   --u: max(4px, round(down, 100cqw / 128, 1px));
-  --height: clamp(480px, 100svh - var(--header-height), 52cqw);
+  --height: clamp(480px, 100svh - var(--height-9), 52cqw);
   display: grid;
   grid-template-columns: 50% 1fr auto;
-  min-height: calc(round(down, var(--height), var(--u) * 2) + var(--u) + var(--line));
-  border-bottom: var(--line) solid var(--rule);
+  min-height: round(down, var(--height), var(--unit));
 }
 
 .aq-halve > div:not(.aq-field) {
@@ -192,11 +204,11 @@ h2 {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-24);
-  min-height: var(--header-height);
+  min-height: var(--height-9);
   padding: 0 var(--gutter);
   border-bottom: var(--line) solid var(--rule);
   font-size: 14px;
-  line-height: 22px;
+  line-height: 24px;
 }
 
 .site-logo {
@@ -244,7 +256,8 @@ h2 {
 
 /* Hero */
 .hero h1 {
-  font-size: clamp(44px, 7cqw, 128px);
+  /* Steps of 6.4px keep the 1.25 line height, and the domain mark, on whole units */
+  font-size: clamp(44.8px, round(7cqw, 6.4px), 128px);
   font-weight: 300;
   line-height: 1.25;
   letter-spacing: 0.04em;
@@ -253,11 +266,13 @@ h2 {
 /* DomainMark */
 .hero h1 strong {
   display: inline-block;
-  padding: 0.02em 0.02em 0.06em 0.06em;
+  /* Keeps the mark from stretching its line past the line height */
+  margin-block: -0.1em;
+  padding: 0.02em 0.02em 0.06em 0.12em;
   background: var(--limit);
   color: var(--on-limit);
   font-weight: 500;
-  line-height: 1.1;
+  line-height: 1.17;
 }
 
 .hero .tagline {
@@ -267,7 +282,7 @@ h2 {
 
 .hero .lead {
   font-size: 20px;
-  line-height: 34px;
+  line-height: 32px;
 }
 
 .hero .aq-btn {
@@ -281,7 +296,8 @@ h2 {
 }
 
 .home-section {
-  padding: var(--space-64) var(--gutter);
+  padding: calc(var(--space-64) - var(--line)) var(--gutter) var(--space-64);
+  border-top: var(--line) solid var(--rule);
 }
 
 .home-section + .home-section {
@@ -303,8 +319,8 @@ h2 {
 .aq-product {
   display: flex;
   flex-direction: column;
-  min-height: 208px;
-  padding: var(--space-24);
+  min-height: 216px;
+  padding: calc(var(--space-24) - var(--line)) var(--space-24);
   border: var(--line) solid var(--ink);
   background: var(--paper-raised);
   color: var(--ink);
@@ -312,8 +328,8 @@ h2 {
 }
 
 .aq-product h3 {
-  margin-bottom: var(--space-4);
-  font: 400 32px/42px var(--font-sans);
+  margin-bottom: var(--space-8);
+  font: 400 32px/40px var(--font-sans);
   letter-spacing: 0.02em;
 }
 
@@ -354,10 +370,6 @@ main:has(> .not-found) {
   flex: none;
 }
 
-main:has(> .not-found) + .site-footer {
-  border-top: 0;
-}
-
 .article {
   max-width: 50%;
   padding: var(--space-64) var(--gutter) var(--space-128);
@@ -365,7 +377,7 @@ main:has(> .not-found) + .site-footer {
 
 .article h1,
 .not-found h1 {
-  font: 400 32px/42px var(--font-sans);
+  font: 400 32px/40px var(--font-sans);
   letter-spacing: 0.02em;
 }
 
@@ -393,11 +405,11 @@ main:has(> .not-found) + .site-footer {
   border-top: var(--line) solid var(--rule);
   color: var(--ink-muted);
   font-size: 14px;
-  line-height: 22px;
+  line-height: 24px;
 }
 
 .site-footer > div {
-  padding: var(--space-32) var(--gutter);
+  padding: calc(var(--space-32) - var(--line)) var(--gutter) var(--space-32);
 }
 
 .site-footer nav {
@@ -411,24 +423,27 @@ main:has(> .not-found) + .site-footer {
 /* Narrow screens stack like the portrait card, with the field at the bottom */
 @media (max-width: 960px) {
   .aq-halve {
-    --dots: 117;
-    --u: round(100cqw / var(--dots), 1px);
+    --u: clamp(4px, round(100cqw / 78, 1px), 8px);
     grid-template-columns: none;
     grid-template-rows: 1fr auto auto;
   }
 
   .aq-halve > div:nth-child(2) {
+    padding-top: calc(var(--gutter) - var(--line));
     border-top: var(--line) solid var(--rule);
     border-left: 0;
   }
 
   .aq-halve > .aq-field {
-    /* 1px over, so that rounding cannot leave a gap at the right edge */
-    --dot-width: calc((100cqw + 1px) / var(--dots));
     grid-template-rows: 4fr 2fr 1fr 1fr;
     grid-template-columns: none;
     width: 100%;
     height: calc(var(--u) * 32);
+  }
+
+  .aq-field > i {
+    margin: 0 calc(var(--u) * -1 - 1px) 0 0;
+    background-repeat: round repeat;
   }
 
   .aq-field > i:nth-child(3) {
@@ -442,7 +457,7 @@ main:has(> .not-found) + .site-footer {
   }
 
   .hero h1 {
-    font-size: clamp(44px, 14cqw, 96px);
+    font-size: clamp(44.8px, round(14cqw, 6.4px), 96px);
   }
 
   .article {
@@ -465,11 +480,10 @@ main:has(> .not-found) + .site-footer {
   }
 
   .home-section {
-    padding-block: var(--space-32);
+    padding-block: calc(var(--space-32) - var(--line)) var(--space-32);
   }
 
   .home-section + .home-section {
-    border-top: var(--line) solid var(--rule);
     border-left: 0;
   }
 
@@ -485,11 +499,5 @@ main:has(> .not-found) + .site-footer {
     display: flex;
     gap: var(--space-24);
     margin-bottom: var(--space-16);
-  }
-}
-
-@media (max-width: 600px) {
-  .aq-halve {
-    --dots: 77;
   }
 }
