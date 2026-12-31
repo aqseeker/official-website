@@ -268,7 +268,9 @@ h2 {
   display: inline-block;
   /* Keeps the mark from stretching its line past the line height */
   margin-block: -0.1em;
-  padding: 0.02em 0.02em 0.06em 0.12em;
+  /* Lines the two characters up with the two below them */
+  margin-left: -0.04em;
+  padding: 0.02em 0.02em 0.06em 0.06em;
   background: var(--limit);
   color: var(--on-limit);
   font-weight: 500;
